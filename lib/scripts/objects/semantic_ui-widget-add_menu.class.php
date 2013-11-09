@@ -6,29 +6,22 @@ namespace semantic_ui\widget;
  * widgets within the theme.
  */
 class add_menu extends \semantic_ui\widget {
-
-	/**
-	 * Register widget with WordPress.
-	 */
 	function __construct() {
 		$this->settings = &$settings;
 		$this->ref = \semantic_ui\vars::$ref;
 		$this->data_class = \semantic_ui\vars::$data_class;
-		parent::__construct(
-			'semantic_ui-add_menu', // Base ID
-			__('Semantic UI Menu'), // Name
-			array( 'description' => __( 'Add a menu as a widget'), ) // Args
+		parent::meta_data(
+			// ID of your widget
+			'semantic_ui-widget-add_menu', 
+			// Title
+			'Semantic UI Menu',
+			// Description
+			array('description' => 'Allows you to add a Semantic UI menu as a widget')
 		);
 	}
 	
-	/**
-	 * Front-end display of widget.
-	 *
-	 * @see WP_Widget::widget()
-	 *
-	 * @param array $args     Widget arguments.
-	 * @param array $instance Saved values from database.
-	 */
+	// Creating widget front-end
+	// This is where the action happens
 	public function widget( $args, $instance ) {
 		$title = apply_filters( 'widget_title', $instance['title'] );
 		$menu_id = $instance['menu_id'];
@@ -40,14 +33,8 @@ class add_menu extends \semantic_ui\widget {
 		
 		echo $args['after_widget'];
 	}
-
-	/**
-	 * Back-end widget form.
-	 *
-	 * @see WP_Widget::form()
-	 *
-	 * @param array $instance Previously saved values from database.
-	 */
+	
+	// Widget Backend 
 	public function form( $instance ) {
 		if (isset($instance['title'])) {
 			$title = $instance[ 'title' ];
@@ -72,23 +59,17 @@ class add_menu extends \semantic_ui\widget {
 </p>
 		<?php 
 	}
-
-	/**
-	 * Sanitize widget form values as they are saved.
-	 *
-	 * @see WP_Widget::update()
-	 *
-	 * @param array $new_instance Values just sent to be saved.
-	 * @param array $old_instance Previously saved values from database.
-	 *
-	 * @return array Updated safe values to be saved.
-	 */
+	
+	// Updating widget replacing old instances with new
 	public function update( $new_instance, $old_instance ) {
 		$instance = array();
 		$instance['title'] = (!empty($new_instance['title'])) ? strip_tags( $new_instance['title'] ) : '';
-		$instance['title'] = (!empty($new_instance['title'])) ? (string) ((int) $new_instance['title']) : '';
+		$instance['menu_id'] =
+			(!empty($new_instance['menu_id'])) ?
+				(string) ((int) $new_instance['menu_id'])
+			:
+				'';
 
 		return $instance;
 	}
-
-} // class Foo_Widget
+}
