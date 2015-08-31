@@ -3,4 +3,5 @@
 Template Name: Home With Posts
 */
 
-template_part($theme->layout_sub_path.'/sidebar-right');
+// This just an alias to the default
+template_part($theme->template_sub_path.'/default');
