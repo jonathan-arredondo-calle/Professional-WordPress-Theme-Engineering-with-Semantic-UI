@@ -1,40 +1,34 @@
 <?php
 /**
- * Semanitic UI for WordPress functions file
- *
- * @package Semanitic UI for WordPress
+ * Functions File
+ * ==============
+ * This is basically WordPress' version of a theme bootstrap file. Keep in mind
+ * that this file will be called whenever WordPress is called, and this is the
+ * active theme.
  */
 
 /**
- * Simple PSR-4 autoloader for the \semantic namespace
+ * PSR-0 autoloader with child theme support
  * 
- * Loads files from `includes/classes`
+ * Loads files from `includes/class`
  * 
  * @codeCoverageIgnore
  */
 spl_autoload_register(function ($class) {
-	$prefix = 'semantic';
-	
-	$prefix_len = strlen($prefix);
-	if(strncmp($prefix, $class, $prefix_len) !== 0) {
-		return;
-	}
-	
-	$file = __DIR__.'/includes/classes'.str_replace('\\', DIRECTORY_SEPARATOR, substr($class, $prefix_len)).'.php';
-	
-	if(file_exists($file) && is_file($file)) {
+	$include_path = '/include/class';
+	$search_path  = str_replace('\\', DIRECTORY_SEPARATOR, '\\'.$class).'.php';
+	$file_alt     = realpath(get_template_directory().$include_path.$search_path);
+	$file         = realpath(get_stylesheet_directory().$include_path.$search_path);
+	if($file_alt && is_file($file_alt)) {
+		require_once $file_alt;
+	} elseif($file && $file != $file_alt && is_file($file)) {
 		require_once $file;
 	}
 });
 
-// Alias classes
-class theme extends \semantic\theme {}
+/*** Run Inits ***/
+new \semantic\theme();
 
-// Run any init methods here
-theme::init();
-
-// Get Custom Functions
-require_once __DIR__.'/includes/custom-functions.php';
-
-// Initialize WordPress
-require_once __DIR__.'/includes/wp-init.php';
+// Let the debugger know that we finished the functions.php file
+global $debug;
+$debug->runtime_checkpoint('[Theme] Finished Functions File');
